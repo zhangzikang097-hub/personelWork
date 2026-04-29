@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>多轮对话助手 | Qwen LLM App</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="config-panel" aria-label="模型配置">
+        <section class="brand-block">
+          <div class="brand-mark">Q</div>
+          <div>
+            <h1>多轮对话助手</h1>
+            <p>Qwen3.6 Plus</p>
+          </div>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">
+            <span>使用说明</span>
+          </div>
+          <p class="hint">
+            填写阿里云百炼 API Key 后即可开始连续对话。页面会保存本轮聊天历史，并在每次请求时一并发送给模型。
+          </p>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">
+            <span>API 配置</span>
+          </div>
+
+          <label class="field">
+            <span>API Key</span>
+            <input
+              id="apiKeyInput"
+              type="password"
+              autocomplete="off"
+              placeholder="sk-... 或 dashscope API Key"
+            />
+          </label>
+
+          <label class="field">
+            <span>接口地址</span>
+            <input
+              id="endpointInput"
+              type="url"
+              value="https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions"
+            />
+          </label>
+
+          <label class="field">
+            <span>模型 ID</span>
+            <input id="modelInput" type="text" value="qwen3.6-plus" />
+          </label>
+
+          <label class="field">
+            <span>系统提示词</span>
+            <textarea id="systemPromptInput" rows="5">你是一个耐心、清晰、可靠的多轮对话助手。回答应当先理解用户上下文，再给出结构清楚、可执行的建议。若信息不足，先说明假设，再给出可继续追问的方向。</textarea>
+          </label>
+        </section>
+
+        <section class="panel-card">
+          <div class="panel-title">
+            <span>会话状态</span>
+          </div>
+          <div class="stat-grid">
+            <div class="stat-card">
+              <strong id="roundCount">0</strong>
+              <span>对话轮次</span>
+            </div>
+            <div class="stat-card">
+              <strong id="historyCount">0</strong>
+              <span>历史消息</span>
+            </div>
+          </div>
+          <button class="secondary-btn" id="clearBtn" type="button">清空对话</button>
+        </section>
+      </aside>
+
+      <section class="chat-panel" aria-label="对话区域">
+        <header class="chat-header">
+          <div>
+            <p class="eyebrow">LLM Application Homework</p>
+            <h2>上下文连续对话</h2>
+          </div>
+          <div class="status-pill" id="statusPill">待配置</div>
+        </header>
+
+        <section class="message-list" id="messageList" aria-live="polite"></section>
+
+        <div class="error-box is-hidden" id="errorBox" role="alert"></div>
+
+        <form class="composer" id="chatForm">
+          <textarea
+            id="userInput"
+            rows="3"
+            placeholder="输入你的问题，例如：请帮我规划一个三天学习计划，后续我会继续修改要求。"
+          ></textarea>
+          <div class="composer-actions">
+            <div class="loading is-hidden" id="loadingIndicator">
+              <span class="spinner"></span>
+              <span>模型生成中...</span>
+            </div>
+            <button class="primary-btn" id="sendBtn" type="submit">发送</button>
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
